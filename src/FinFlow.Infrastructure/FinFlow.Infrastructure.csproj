@@ -40,7 +40,7 @@
     <PackageReference Include="Hangfire.InMemory" Version="1.0.0" />
     <!-- Hangfire pede Newtonsoft.Json >= 11.0.1, que tem falha conhecida (GHSA-5crp-9r3c-p9vr): fixa uma versão corrigida. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
   </ItemGroup>
 
