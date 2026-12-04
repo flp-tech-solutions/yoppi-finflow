@@ -1,0 +1,27 @@
+# Desenvolvimento local: sobe so o PostgreSQL, preso em 127.0.0.1, para rodar o app com `dotnet run`.
+# A senha abaixo e de laboratorio e so vale na sua maquina (a mesma do appsettings.Development.json).
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#   dotnet run --project src/FinFlow.Web
+#   docker compose -f docker-compose.dev.yml down -v   # para e APAGA os dados
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: finflow-postgres-dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: finflow
+      POSTGRES_USER: finflow
+      POSTGRES_PASSWORD: finflow-dev
+    volumes:
+      - finflow_pg_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finflow -d finflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  finflow_pg_dev:

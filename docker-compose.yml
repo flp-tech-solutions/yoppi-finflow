@@ -1,0 +1,52 @@
+# Yoppi FinFlow completo: app + PostgreSQL, com migrations e dados de exemplo aplicados na subida.
+#
+#   ./scripts/gerar-env.sh        (ou scripts\gerar-env.ps1 no Windows): cria o .env com segredos aleatorios
+#   docker compose up -d --build
+#   abra http://localhost:8080  (usuario admin@demo.com, senha DEMO_PASSWORD do .env)
+#
+# Nenhum segredo fica neste arquivo: tudo vem do .env (que nao vai para o Git).
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: finflow
+      POSTGRES_USER: finflow
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Crie o .env com scripts/gerar-env.sh}"
+    volumes:
+      - finflow_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finflow -d finflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: PostgreSQL
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=finflow;Username=finflow;Password=${POSTGRES_PASSWORD}"
+      Bank__WebhookToken: "${BANK_WEBHOOK_TOKEN:?Crie o .env com scripts/gerar-env.sh}"
+      Seed__DemoPassword: "${DEMO_PASSWORD:-}"
+      Jobs__Enabled: "true"
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - finflow_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  finflow_pg:
+  finflow_uploads:

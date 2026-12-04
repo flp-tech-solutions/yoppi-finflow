@@ -1,0 +1,10 @@
+name: Ideia ou nova regra de negócio
+description: Sugira uma melhoria.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O quê e por quê
+    validations:
+      required: true

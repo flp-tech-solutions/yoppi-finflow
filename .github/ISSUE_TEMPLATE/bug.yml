@@ -1,0 +1,20 @@
+name: Relatar problema
+description: Algo não funciona como deveria.
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Passos para reproduzir. Não inclua senhas nem dados reais.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+  - type: dropdown
+    id: como
+    attributes:
+      label: Como estava rodando
+      options: [docker compose, dotnet run com PostgreSQL, dotnet run InMemory, Outro]

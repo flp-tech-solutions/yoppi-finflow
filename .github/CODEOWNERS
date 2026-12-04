@@ -1,0 +1,5 @@
+# Toda mudança precisa da revisão do mantenedor.
+* @flpmarcos
+/.github/ @flpmarcos
+/src/FinFlow.Web/Program.cs @flpmarcos
+/src/FinFlow.Infrastructure/Data/ @flpmarcos
