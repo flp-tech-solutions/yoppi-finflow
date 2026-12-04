@@ -7,6 +7,22 @@ updates:
     groups:
       patch:
         update-types: [patch]
+    ignore:
+      # O projeto fica no .NET 10 (LTS): pacotes da linha 11 sao do .NET 11, de suporte curto.
+      - dependency-name: "Microsoft.*"
+        update-types: [version-update:semver-major]
+      - dependency-name: "Npgsql.*"
+        update-types: [version-update:semver-major]
+      - dependency-name: "Serilog.AspNetCore"
+        update-types: [version-update:semver-major]
+      - dependency-name: "Swashbuckle.AspNetCore"
+        update-types: [version-update:semver-major]
+      # FluentAssertions 7+ tem licenca comercial; fica na 6.x (Apache 2.0).
+      - dependency-name: "FluentAssertions"
+        versions: [">=7.0.0"]
+      # CsvHelper 34 mudou a API usada na importacao de extrato.
+      - dependency-name: "CsvHelper"
+        versions: [">=34.0.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
