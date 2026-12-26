@@ -49,7 +49,7 @@ public class FornecedorService : IFornecedorService
 
         f.Documento = DocumentoValidator.SomenteDigitos(f.Documento);
         if (await _repo.Query(false).AnyAsync(x => x.Documento == f.Documento))
-            return OperationResult<Fornecedor>.Falha("Ja existe fornecedor com este documento.");
+            return OperationResult<Fornecedor>.Falha("Já existe fornecedor com este documento.");
 
         await _repo.AddAsync(f);
         await _repo.SaveChangesAsync();
@@ -62,7 +62,7 @@ public class FornecedorService : IFornecedorService
         if (validacao is not null) return OperationResult.Falha(validacao);
 
         var atual = await _repo.GetByIdAsync(f.Id);
-        if (atual is null) return OperationResult.Falha("Fornecedor nao encontrado.");
+        if (atual is null) return OperationResult.Falha("Fornecedor não encontrado.");
 
         atual.RazaoSocial = f.RazaoSocial;
         atual.NomeFantasia = f.NomeFantasia;
@@ -87,13 +87,13 @@ public class FornecedorService : IFornecedorService
     private static string? Validar(Fornecedor f)
     {
         if (string.IsNullOrWhiteSpace(f.RazaoSocial))
-            return "Razao social e obrigatoria.";
+            return "Razão social é obrigatória.";
 
         var doc = DocumentoValidator.SomenteDigitos(f.Documento);
         var ok = f.TipoDocumento == TipoDocumento.Cpf
             ? DocumentoValidator.ValidarCpf(doc)
             : DocumentoValidator.ValidarCnpj(doc);
 
-        return ok ? null : $"{f.TipoDocumento.ToString().ToUpper()} invalido.";
+        return ok ? null : $"{f.TipoDocumento.ToString().ToUpper()} inválido.";
     }
 }

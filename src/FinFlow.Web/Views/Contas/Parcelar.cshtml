@@ -20,15 +20,15 @@
         </div>
         <div class="col-md-4">
             <label asp-for="FornecedorId" class="form-label"></label>
-            <select asp-for="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores"><option value="">selecione...</option></select>
+            <select asp-for="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores"><option value="">selecione...</option></select><span asp-validation-for="FornecedorId" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="CategoriaId" class="form-label"></label>
-            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">selecione...</option></select>
+            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">selecione...</option></select><span asp-validation-for="CategoriaId" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="CentroCustoId" class="form-label"></label>
-            <select asp-for="CentroCustoId" class="form-select" asp-items="ViewBag.Centros"><option value="">selecione...</option></select>
+            <select asp-for="CentroCustoId" class="form-select" asp-items="ViewBag.Centros"><option value="">selecione...</option></select><span asp-validation-for="CentroCustoId" class="text-danger small"></span>
         </div>
         <div class="col-md-3">
             <label asp-for="Parcelas" class="form-label"></label>
@@ -37,11 +37,11 @@
         </div>
         <div class="col-md-3">
             <label asp-for="PrimeiroVencimento" class="form-label"></label>
-            <input asp-for="PrimeiroVencimento" class="form-control" type="date" />
+            <input asp-for="PrimeiroVencimento" class="form-control" type="date" /><span asp-validation-for="PrimeiroVencimento" class="text-danger small"></span>
         </div>
         <div class="col-md-3">
             <label asp-for="FormaPagamento" class="form-label"></label>
-            <select asp-for="FormaPagamento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select>
+            <select asp-for="FormaPagamento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select><span asp-validation-for="FormaPagamento" class="text-danger small"></span>
         </div>
     </div>
     <div class="mt-3">

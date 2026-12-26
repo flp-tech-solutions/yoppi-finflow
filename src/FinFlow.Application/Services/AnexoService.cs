@@ -35,16 +35,16 @@ public class AnexoService : IAnexoService
         long tamanho, Stream conteudo, TipoAnexo tipo, string usuario)
     {
         if (string.IsNullOrWhiteSpace(nomeArquivo) || tamanho <= 0)
-            return OperationResult<Anexo>.Falha("Arquivo invalido.");
+            return OperationResult<Anexo>.Falha("Arquivo inválido.");
         if (tamanho > TamanhoMaximoBytes)
             return OperationResult<Anexo>.Falha("Arquivo excede o limite de 5 MB.");
 
         var ext = Path.GetExtension(nomeArquivo).ToLowerInvariant();
         if (!ExtensoesPermitidas.Contains(ext))
-            return OperationResult<Anexo>.Falha($"Extensao '{ext}' nao permitida. Use: {string.Join(", ", ExtensoesPermitidas)}.");
+            return OperationResult<Anexo>.Falha($"Extensão '{ext}' não permitida. Use: {string.Join(", ", ExtensoesPermitidas)}.");
 
         if (!await _db.ContasPagar.AnyAsync(c => c.Id == contaPagarId))
-            return OperationResult<Anexo>.Falha("Conta nao encontrada.");
+            return OperationResult<Anexo>.Falha("Conta não encontrada.");
 
         var nomeUnico = $"{Guid.NewGuid():N}{ext}";
         var caminho = await _storage.SaveAsync($"contas/{contaPagarId}", nomeUnico, conteudo);
@@ -77,7 +77,7 @@ public class AnexoService : IAnexoService
     public async Task<OperationResult> RemoverAsync(int anexoId, string usuario)
     {
         var anexo = await _db.Anexos.FindAsync(anexoId);
-        if (anexo is null) return OperationResult.Falha("Anexo nao encontrado.");
+        if (anexo is null) return OperationResult.Falha("Anexo não encontrado.");
         _storage.Delete(anexo.CaminhoRelativo);
         _db.Anexos.Remove(anexo);
         await _db.SaveChangesAsync();

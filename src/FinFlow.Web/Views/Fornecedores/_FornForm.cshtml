@@ -11,11 +11,11 @@
     </div>
     <div class="col-md-6">
         <label asp-for="NomeFantasia" class="form-label">Nome Fantasia</label>
-        <input asp-for="NomeFantasia" class="form-control" />
+        <input asp-for="NomeFantasia" class="form-control" /><span asp-validation-for="NomeFantasia" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="TipoDocumento" class="form-label">Tipo</label>
-        <select asp-for="TipoDocumento" class="form-select" asp-items="Html.GetEnumSelectList<TipoDocumento>()"></select>
+        <select asp-for="TipoDocumento" class="form-select" asp-items="Html.GetEnumSelectList<TipoDocumento>()"></select><span asp-validation-for="TipoDocumento" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="Documento" class="form-label">CNPJ / CPF</label>
@@ -24,42 +24,42 @@
     </div>
     <div class="col-md-3">
         <label asp-for="Status" class="form-label">Status</label>
-        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<StatusFornecedor>()"></select>
+        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<StatusFornecedor>()"></select><span asp-validation-for="Status" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="Telefone" class="form-label">Telefone</label>
-        <input asp-for="Telefone" class="form-control" />
+        <input asp-for="Telefone" class="form-control" /><span asp-validation-for="Telefone" class="text-danger small"></span>
     </div>
     <div class="col-md-6">
         <label asp-for="Email" class="form-label">E-mail</label>
-        <input asp-for="Email" class="form-control" />
+        <input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span>
     </div>
     <div class="col-md-6">
         <label asp-for="Endereco" class="form-label">Endereço</label>
-        <input asp-for="Endereco" class="form-control" />
+        <input asp-for="Endereco" class="form-control" /><span asp-validation-for="Endereco" class="text-danger small"></span>
     </div>
 
     <div class="col-md-3">
         <label asp-for="Banco" class="form-label">Banco</label>
-        <input asp-for="Banco" class="form-control" />
+        <input asp-for="Banco" class="form-control" /><span asp-validation-for="Banco" class="text-danger small"></span>
     </div>
     <div class="col-md-2">
         <label asp-for="Agencia" class="form-label">Agência</label>
-        <input asp-for="Agencia" class="form-control" />
+        <input asp-for="Agencia" class="form-control" /><span asp-validation-for="Agencia" class="text-danger small"></span>
     </div>
     <div class="col-md-2">
         <label asp-for="Conta" class="form-label">Conta</label>
-        <input asp-for="Conta" class="form-control" />
+        <input asp-for="Conta" class="form-control" /><span asp-validation-for="Conta" class="text-danger small"></span>
     </div>
     <div class="col-md-2">
         <label asp-for="TipoConta" class="form-label">Tipo Conta</label>
         <select asp-for="TipoConta" class="form-select" asp-items="Html.GetEnumSelectList<TipoContaBancaria>()">
             <option value="">--</option>
-        </select>
+        </select><span asp-validation-for="TipoConta" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="ChavePix" class="form-label">Chave PIX</label>
-        <input asp-for="ChavePix" class="form-control" />
+        <input asp-for="ChavePix" class="form-control" /><span asp-validation-for="ChavePix" class="text-danger small"></span>
     </div>
 </div>
 

@@ -130,10 +130,10 @@ public class ConciliacaoService : IConciliacaoService
     public async Task<OperationResult> ConciliarManualAsync(int extratoItemId, int contaPagarId, string usuario)
     {
         var item = await _db.ExtratoItens.FindAsync(extratoItemId);
-        if (item is null) return OperationResult.Falha("Lancamento do extrato nao encontrado.");
+        if (item is null) return OperationResult.Falha("Lançamento do extrato não encontrado.");
 
         var conta = await _db.ContasPagar.FindAsync(contaPagarId);
-        if (conta is null) return OperationResult.Falha("Conta a pagar nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta a pagar não encontrada.");
 
         item.Status = StatusConciliacao.Conciliado;
         item.ContaPagarId = conta.Id;
@@ -149,10 +149,10 @@ public class ConciliacaoService : IConciliacaoService
     public async Task<OperationResult> ConciliarReceberManualAsync(int extratoItemId, int contaReceberId, string usuario)
     {
         var item = await _db.ExtratoItens.FindAsync(extratoItemId);
-        if (item is null) return OperationResult.Falha("Lancamento do extrato nao encontrado.");
+        if (item is null) return OperationResult.Falha("Lançamento do extrato não encontrado.");
 
         var conta = await _db.ContasReceber.FindAsync(contaReceberId);
-        if (conta is null) return OperationResult.Falha("Conta a receber nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta a receber não encontrada.");
 
         item.Status = StatusConciliacao.Conciliado;
         item.ContaReceberId = conta.Id;

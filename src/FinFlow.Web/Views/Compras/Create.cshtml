@@ -18,19 +18,19 @@
         </div>
         <div class="col-md-4">
             <label asp-for="FornecedorId" class="form-label"></label>
-            <select asp-for="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores"><option value="">selecione...</option></select>
+            <select asp-for="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores"><option value="">selecione...</option></select><span asp-validation-for="FornecedorId" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="CategoriaId" class="form-label"></label>
-            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">selecione...</option></select>
+            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">selecione...</option></select><span asp-validation-for="CategoriaId" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="CentroCustoId" class="form-label"></label>
-            <select asp-for="CentroCustoId" class="form-select" asp-items="ViewBag.Centros"><option value="">selecione...</option></select>
+            <select asp-for="CentroCustoId" class="form-select" asp-items="ViewBag.Centros"><option value="">selecione...</option></select><span asp-validation-for="CentroCustoId" class="text-danger small"></span>
         </div>
         <div class="col-12">
             <label asp-for="Justificativa" class="form-label"></label>
-            <textarea asp-for="Justificativa" class="form-control" rows="2"></textarea>
+            <textarea asp-for="Justificativa" class="form-control" rows="2"></textarea><span asp-validation-for="Justificativa" class="text-danger small"></span>
         </div>
     </div>
     <div class="mt-3"><button class="btn btn-primary">Solicitar</button> <a class="btn btn-link" asp-action="Index">Cancelar</a></div>

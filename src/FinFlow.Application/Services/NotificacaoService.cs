@@ -54,8 +54,8 @@ public class NotificacaoService : INotificacaoService
     public async Task<OperationResult> MarcarLidaAsync(int id, string usuario, IEnumerable<string> roles)
     {
         var n = await _db.Notificacoes.FindAsync(id);
-        if (n is null) return OperationResult.Falha("Notificacao nao encontrada.");
-        if (!EhVisivel(n, usuario, roles)) return OperationResult.Falha("Sem permissao para esta notificacao.");
+        if (n is null) return OperationResult.Falha("Notificação não encontrada.");
+        if (!EhVisivel(n, usuario, roles)) return OperationResult.Falha("Sem permissão para esta notificação.");
         n.Lida = true;
         n.LidaEm = DateTime.UtcNow;
         await _db.SaveChangesAsync();

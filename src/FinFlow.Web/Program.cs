@@ -191,7 +191,7 @@ builder.Services.AddRateLimiter(o =>
 var webhookToken = builder.Configuration["Bank:WebhookToken"];
 if (!builder.Environment.IsDevelopment() && (string.IsNullOrWhiteSpace(webhookToken) || webhookToken.Length < 24))
     throw new InvalidOperationException(
-        "Defina Bank:WebhookToken (variavel Bank__WebhookToken) com pelo menos 24 caracteres aleatorios. Veja o .env.example.");
+        "Defina Bank:WebhookToken (variável Bank__WebhookToken) com pelo menos 24 caracteres aleatórios. Veja o .env.example.");
 
 // Policies por perfil (usadas com [Authorize(Policy = ...)]).
 builder.Services.AddAuthorizationBuilder()
@@ -274,7 +274,7 @@ using (var scope = app.Services.CreateScope())
     if (string.IsNullOrWhiteSpace(demoPassword) && app.Environment.IsDevelopment())
         demoPassword = IdentitySeeder.SenhaEstudo;
     if (string.IsNullOrWhiteSpace(demoPassword))
-        app.Logger.LogWarning("Seed:DemoPassword nao definida: usuarios de demonstracao nao foram criados.");
+        app.Logger.LogWarning("Seed:DemoPassword não definida: usuários de demonstração não foram criados.");
     else
         await IdentitySeeder.SeedAsync(scope.ServiceProvider, demoPassword);
 
@@ -295,7 +295,7 @@ if (!app.Environment.IsDevelopment())
         ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor
                          | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
     };
-    fwd.KnownNetworks.Clear();
+    fwd.KnownIPNetworks.Clear();
     fwd.KnownProxies.Clear();
     app.UseForwardedHeaders(fwd);
 

@@ -36,7 +36,7 @@ public static class DataSeeder
         // ---- Centros de custo ----
         var centros = new[]
         {
-            ("TI", "Tecnologia da Informacao"),
+            ("TI", "Tecnologia da Informação"),
             ("COM", "Comercial"),
             ("RH", "Recursos Humanos"),
             ("FIN", "Financeiro"),
@@ -57,7 +57,7 @@ public static class DataSeeder
         var nomes = new[]
         {
             "Tech Solutions LTDA", "Energia Brasil S.A.", "NetFibra Telecom",
-            "CloudSoft Sistemas", "Servicos Gerais ME", "Imobiliaria Central",
+            "CloudSoft Sistemas", "Serviços Gerais ME", "Imobiliária Central",
             "Marketing Digital 360", "Papelaria Express", "Seguranca Total LTDA",
             "Consultoria Alfa"
         };
@@ -73,7 +73,7 @@ public static class DataSeeder
                 Documento = GerarCnpj(rnd),
                 Email = $"contato{i + 1}@fornecedor.com.br",
                 Telefone = $"(11) 9{rnd.Next(1000, 9999)}-{rnd.Next(1000, 9999)}",
-                Endereco = $"Rua das Empresas, {rnd.Next(10, 999)} - Sao Paulo/SP",
+                Endereco = $"Rua das Empresas, {rnd.Next(10, 999)} - São Paulo/SP",
                 Banco = contasBanco[i % 3].Banco,
                 Agencia = $"{rnd.Next(1000, 9999)}",
                 Conta = $"{rnd.Next(10000, 99999)}-{rnd.Next(0, 9)}",
@@ -257,7 +257,7 @@ public static class DataSeeder
 
         // Regras de aprovação padrão (espelham as alçadas por valor).
         db.RegrasAprovacao.AddRange(
-            new RegraAprovacao { Nome = "Automatica ate R$ 1.000", ValorMinimo = 0m, ValorMaximo = 999.99m, NivelExigido = NivelAprovacao.Automatica },
+            new RegraAprovacao { Nome = "Automática até R$ 1.000", ValorMinimo = 0m, ValorMaximo = 999.99m, NivelExigido = NivelAprovacao.Automatica },
             new RegraAprovacao { Nome = "Gerente R$ 1.000 a R$ 10.000", ValorMinimo = 1000m, ValorMaximo = 10000m, NivelExigido = NivelAprovacao.Gerente },
             new RegraAprovacao { Nome = "Diretor acima de R$ 10.000", ValorMinimo = 10000.01m, ValorMaximo = null, NivelExigido = NivelAprovacao.Diretor }
         );
@@ -325,7 +325,7 @@ public static class DataSeeder
     {
         var nomesClientes = new[]
         {
-            "Mercado Central LTDA", "Construtora Horizonte", "Clinica Vida SA",
+            "Mercado Central LTDA", "Construtora Horizonte", "Clínica Vida SA",
             "Auto Pecas Veloz", "Restaurante Sabor & Cia", "Distribuidora Norte"
         };
         var clientes = new List<Cliente>();

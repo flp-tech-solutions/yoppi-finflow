@@ -81,10 +81,10 @@ public class ChatService : IChatService
     {
         if (string.IsNullOrWhiteSpace(texto)) return OperationResult<ChatMessage>.Falha("Mensagem vazia.");
         if (!await ParticipaAsync(conversationId, autor, ehAuditor))
-            return OperationResult<ChatMessage>.Falha("Voce nao participa desta conversa.");
+            return OperationResult<ChatMessage>.Falha("Você não participa desta conversa.");
 
         var conversa = await _db.Conversas.FirstOrDefaultAsync(c => c.Id == conversationId);
-        if (conversa is null) return OperationResult<ChatMessage>.Falha("Conversa nao encontrada.");
+        if (conversa is null) return OperationResult<ChatMessage>.Falha("Conversa não encontrada.");
 
         var participante = await _db.ChatParticipantes
             .FirstOrDefaultAsync(p => p.ConversationId == conversationId && p.Usuario == autor);
@@ -142,7 +142,7 @@ public class ChatService : IChatService
     public async Task<OperationResult> MarcarLidaAsync(int messageId, string usuario)
     {
         var msg = await _db.ChatMensagens.FindAsync(messageId);
-        if (msg is null) return OperationResult.Falha("Mensagem nao encontrada.");
+        if (msg is null) return OperationResult.Falha("Mensagem não encontrada.");
         if (!await _db.ChatLeituras.AnyAsync(r => r.MessageId == messageId && r.Usuario == usuario))
         {
             _db.ChatLeituras.Add(new ChatReadReceipt { MessageId = messageId, Usuario = usuario });
@@ -154,8 +154,8 @@ public class ChatService : IChatService
     public async Task<OperationResult> FixarAsync(int messageId, string usuario, bool ehAuditor)
     {
         var msg = await _db.ChatMensagens.FindAsync(messageId);
-        if (msg is null) return OperationResult.Falha("Mensagem nao encontrada.");
-        if (!await ParticipaAsync(msg.ConversationId, usuario, ehAuditor)) return OperationResult.Falha("Sem permissao.");
+        if (msg is null) return OperationResult.Falha("Mensagem não encontrada.");
+        if (!await ParticipaAsync(msg.ConversationId, usuario, ehAuditor)) return OperationResult.Falha("Sem permissão.");
         msg.Fixada = !msg.Fixada;
         await _db.SaveChangesAsync();
         return OperationResult.Ok();
@@ -164,8 +164,8 @@ public class ChatService : IChatService
     public async Task<OperationResult> ExcluirMensagemAsync(int messageId, string usuario)
     {
         var msg = await _db.ChatMensagens.FindAsync(messageId);
-        if (msg is null) return OperationResult.Falha("Mensagem nao encontrada.");
-        if (msg.Autor != usuario) return OperationResult.Falha("So o autor pode excluir a propria mensagem.");
+        if (msg is null) return OperationResult.Falha("Mensagem não encontrada.");
+        if (msg.Autor != usuario) return OperationResult.Falha("Só o autor pode excluir a própria mensagem.");
 
         // Soft delete: marca como excluída mas PRESERVA o texto original (auditabilidade,
         // especialmente para mensagens vinculadas a pagamento). A UI esconde o conteúdo.

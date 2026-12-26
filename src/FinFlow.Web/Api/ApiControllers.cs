@@ -39,7 +39,7 @@ public class AccountsPayableApiController : ControllerBase
     public async Task<ActionResult<ApiResponse<ContaPagarDto>>> GetById(int id)
     {
         var c = await _contas.ObterAsync(id);
-        if (c is null) return NotFound(new ApiResponse<ContaPagarDto>(false, Error: "Conta nao encontrada."));
+        if (c is null) return NotFound(new ApiResponse<ContaPagarDto>(false, Error: "Conta não encontrada."));
         var dto = new ContaPagarDto(c.Id, c.Descricao, c.Fornecedor?.RazaoSocial, c.ValorLiquido,
             c.ValorPago, c.SaldoDevedor, c.DataVencimento, c.Status.ToString());
         return Ok(new ApiResponse<ContaPagarDto>(true, dto));

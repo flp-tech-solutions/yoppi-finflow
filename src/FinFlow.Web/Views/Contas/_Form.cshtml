@@ -39,11 +39,11 @@
 
     <div class="col-md-3">
         <label asp-for="DataEmissao" class="form-label"></label>
-        <input asp-for="DataEmissao" class="form-control" type="date" />
+        <input asp-for="DataEmissao" class="form-control" type="date" /><span asp-validation-for="DataEmissao" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="DataCompetencia" class="form-label"></label>
-        <input asp-for="DataCompetencia" class="form-control" type="date" />
+        <input asp-for="DataCompetencia" class="form-control" type="date" /><span asp-validation-for="DataCompetencia" class="text-danger small"></span>
     </div>
     <div class="col-md-3">
         <label asp-for="DataVencimento" class="form-label"></label>
@@ -52,21 +52,21 @@
     </div>
     <div class="col-md-3">
         <label asp-for="FormaPagamento" class="form-label"></label>
-        <select asp-for="FormaPagamento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select>
+        <select asp-for="FormaPagamento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select><span asp-validation-for="FormaPagamento" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
         <label asp-for="CodigoBarras" class="form-label"></label>
-        <input asp-for="CodigoBarras" class="form-control" />
+        <input asp-for="CodigoBarras" class="form-control" /><span asp-validation-for="CodigoBarras" class="text-danger small"></span>
     </div>
     <div class="col-md-6">
         <label asp-for="ChavePix" class="form-label"></label>
-        <input asp-for="ChavePix" class="form-control" />
+        <input asp-for="ChavePix" class="form-control" /><span asp-validation-for="ChavePix" class="text-danger small"></span>
     </div>
 
     <div class="col-12">
         <label asp-for="Observacao" class="form-label"></label>
-        <textarea asp-for="Observacao" class="form-control" rows="2"></textarea>
+        <textarea asp-for="Observacao" class="form-control" rows="2"></textarea><span asp-validation-for="Observacao" class="text-danger small"></span>
     </div>
 </div>
 
@@ -75,7 +75,7 @@
         @for (int i = 0; i < Model.Retencoes.Count; i++)
         {
             <div class="col-md-2 col-4">
-                <label class="form-label small">@Model.Retencoes[i].Tipo</label>
+                <label asp-for="Retencoes[i].Aliquota" class="form-label small">@Model.Retencoes[i].Tipo</label>
                 <input type="hidden" asp-for="Retencoes[i].Tipo" />
                 <input asp-for="Retencoes[i].Aliquota" class="form-control form-control-sm" type="number" step="0.01" min="0" max="100" />
             </div>

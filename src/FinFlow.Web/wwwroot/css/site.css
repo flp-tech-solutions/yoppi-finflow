@@ -311,7 +311,7 @@ code { color: var(--c-primary-d); background: #eef2ff; padding: .1em .35em; bord
 
 /* Celular: tabelas largas rolam dentro do proprio quadro, sem empurrar a pagina para o lado. */
 @media (max-width: 1199px) {
-  table.table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.table, .table.bg-white { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 @media (max-width: 767px) {
   .content { padding: 1rem; }

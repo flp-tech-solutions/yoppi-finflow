@@ -35,7 +35,7 @@ public class AccountController : Controller
         }
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, "E-mail ou senha invalidos.");
+            ModelState.AddModelError(string.Empty, "E-mail ou senha inválidos.");
             return View(vm);
         }
 
