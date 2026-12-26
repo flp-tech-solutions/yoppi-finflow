@@ -44,9 +44,9 @@ public class AprovacaoService : IAprovacaoService
     public async Task<OperationResult> EnviarParaAprovacaoAsync(int contaId, string usuario)
     {
         var conta = await _db.ContasPagar.FindAsync(contaId);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
         if (conta.Status is not (StatusConta.Pendente or StatusConta.Rascunho or StatusConta.Reprovada or StatusConta.Vencida))
-            return OperationResult.Falha($"Conta com status '{conta.Status}' nao pode entrar em aprovacao.");
+            return OperationResult.Falha($"Conta com status '{conta.Status}' não pode entrar em aprovação.");
 
         // Regra configurável tem prioridade; sem regra que case, usa a alçada por valor.
         var nivel = await _regras.ResolverNivelAsync(conta.ValorLiquido, conta.CategoriaId, conta.CentroCustoId, conta.FornecedorId)
@@ -60,9 +60,9 @@ public class AprovacaoService : IAprovacaoService
                 ContaPagarId = conta.Id,
                 NivelExigido = nivel,
                 Resultado = ResultadoAprovacao.Aprovada,
-                Aprovador = "sistema (automatico)",
+                Aprovador = "sistema (automático)",
                 DataDecisao = DateTime.UtcNow,
-                Observacao = "Aprovacao automatica (abaixo do limite)"
+                Observacao = "Aprovação automática (abaixo do limite)"
             });
             await _auditoria.RegistrarAsync(AcaoAuditoria.Aprovacao, nameof(ContaPagar), conta.Id,
                 valorNovo: "Automatica", usuario: usuario);
@@ -135,11 +135,11 @@ public class AprovacaoService : IAprovacaoService
     private async Task<(ContaPagar? conta, Aprovacao? aprovacao, string? erro)> CarregarPendente(int contaId)
     {
         var conta = await _db.ContasPagar.Include(c => c.Aprovacoes).FirstOrDefaultAsync(c => c.Id == contaId);
-        if (conta is null) return (null, null, "Conta nao encontrada.");
-        if (conta.Status != StatusConta.EmAprovacao) return (null, null, "Conta nao esta em aprovacao.");
+        if (conta is null) return (null, null, "Conta não encontrada.");
+        if (conta.Status != StatusConta.EmAprovacao) return (null, null, "Conta não está em aprovação.");
 
         var aprovacao = conta.Aprovacoes.FirstOrDefault(a => a.Resultado == ResultadoAprovacao.Pendente);
-        if (aprovacao is null) return (null, null, "Nao ha aprovacao pendente para esta conta.");
+        if (aprovacao is null) return (null, null, "Não há aprovação pendente para esta conta.");
 
         return (conta, aprovacao, null);
     }

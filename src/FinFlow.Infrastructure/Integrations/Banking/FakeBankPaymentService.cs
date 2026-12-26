@@ -78,7 +78,7 @@ public abstract class FakeBankPaymentService : IBankPaymentService
 
     private BankPaymentResponse Erro(BankPaymentRequest req, string envio)
     {
-        var respPayload = JsonSerializer.Serialize(new { status = "REJEITADO", erro = "Saldo insuficiente ou dados invalidos" });
+        var respPayload = JsonSerializer.Serialize(new { status = "REJEITADO", erro = "Saldo insuficiente ou dados inválidos" });
         return new BankPaymentResponse
         {
             Status = StatusTransacaoBancaria.Erro,

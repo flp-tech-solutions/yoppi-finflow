@@ -135,7 +135,7 @@ public class ContasController : BaseController
     public async Task<IActionResult> EnviarAprovacao(int id)
     {
         var r = await _aprovacao.EnviarParaAprovacaoAsync(id, UsuarioAtual);
-        if (r.Sucesso) Sucesso("Conta enviada para aprovacao."); else Erro(r.Erro!);
+        if (r.Sucesso) Sucesso("Conta enviada para aprovação."); else Erro(r.Erro!);
         return RedirectToAction(nameof(Details), new { id });
     }
 

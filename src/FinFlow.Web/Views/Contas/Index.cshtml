@@ -16,30 +16,30 @@
 <form method="get" class="card card-body mb-3">
     <div class="row g-2">
         <div class="col-md-3">
-            <label class="form-label small">Status</label>
-            <select name="Status" class="form-select" asp-items="ViewBag.Status">
+            <label class="form-label small" for="filtro-Status">Status</label>
+            <select id="filtro-Status" name="Status" class="form-select" asp-items="ViewBag.Status">
                 <option value="">(todos)</option>
             </select>
         </div>
         <div class="col-md-3">
-            <label class="form-label small">Fornecedor</label>
-            <select name="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores">
+            <label class="form-label small" for="filtro-FornecedorId">Fornecedor</label>
+            <select id="filtro-FornecedorId" name="FornecedorId" class="form-select" asp-items="ViewBag.Fornecedores">
                 <option value="">(todos)</option>
             </select>
         </div>
         <div class="col-md-2">
-            <label class="form-label small">Centro de Custo</label>
-            <select name="CentroCustoId" class="form-select" asp-items="ViewBag.Centros">
+            <label class="form-label small" for="filtro-CentroCustoId">Centro de Custo</label>
+            <select id="filtro-CentroCustoId" name="CentroCustoId" class="form-select" asp-items="ViewBag.Centros">
                 <option value="">(todos)</option>
             </select>
         </div>
         <div class="col-md-2">
-            <label class="form-label small">Venc. de</label>
-            <input type="date" name="VencimentoDe" class="form-control" value="@f.VencimentoDe?.ToString("yyyy-MM-dd")" />
+            <label class="form-label small" for="filtro-VencimentoDe">Venc. de</label>
+            <input type="date" id="filtro-VencimentoDe" name="VencimentoDe" class="form-control" value="@f.VencimentoDe?.ToString("yyyy-MM-dd")" />
         </div>
         <div class="col-md-2">
-            <label class="form-label small">Venc. até</label>
-            <input type="date" name="VencimentoAte" class="form-control" value="@f.VencimentoAte?.ToString("yyyy-MM-dd")" />
+            <label class="form-label small" for="filtro-VencimentoAte">Venc. até</label>
+            <input type="date" id="filtro-VencimentoAte" name="VencimentoAte" class="form-control" value="@f.VencimentoAte?.ToString("yyyy-MM-dd")" />
         </div>
     </div>
     <div class="mt-2">

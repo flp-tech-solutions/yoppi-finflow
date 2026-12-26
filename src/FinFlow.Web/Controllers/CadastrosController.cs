@@ -24,7 +24,7 @@ public class CadastrosController : BaseController
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CriarCategoria(Categoria c)
     {
-        if (string.IsNullOrWhiteSpace(c.Nome)) Erro("Nome da categoria e obrigatorio.");
+        if (string.IsNullOrWhiteSpace(c.Nome)) Erro("Nome da categoria é obrigatório.");
         else { await _service.CriarCategoriaAsync(c); Sucesso("Categoria criada."); }
         return RedirectToAction(nameof(Index));
     }
@@ -32,7 +32,7 @@ public class CadastrosController : BaseController
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CriarCentro(CentroCusto c)
     {
-        if (string.IsNullOrWhiteSpace(c.Nome) || string.IsNullOrWhiteSpace(c.Codigo)) Erro("Codigo e nome sao obrigatorios.");
+        if (string.IsNullOrWhiteSpace(c.Nome) || string.IsNullOrWhiteSpace(c.Codigo)) Erro("Código e nome são obrigatórios.");
         else { await _service.CriarCentroAsync(c); Sucesso("Centro de custo criado."); }
         return RedirectToAction(nameof(Index));
     }
@@ -40,8 +40,8 @@ public class CadastrosController : BaseController
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CriarContaBancaria(ContaBancaria c)
     {
-        if (string.IsNullOrWhiteSpace(c.Nome) || string.IsNullOrWhiteSpace(c.Banco)) Erro("Nome e banco sao obrigatorios.");
-        else { await _service.CriarContaBancariaAsync(c); Sucesso("Conta bancaria criada."); }
+        if (string.IsNullOrWhiteSpace(c.Nome) || string.IsNullOrWhiteSpace(c.Banco)) Erro("Nome e banco são obrigatórios.");
+        else { await _service.CriarContaBancariaAsync(c); Sucesso("Conta bancária criada."); }
         return RedirectToAction(nameof(Index));
     }
 }

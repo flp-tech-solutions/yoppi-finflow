@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <!-- IdentityUser (AppUser herda) — sem EF Core. -->
-    <PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

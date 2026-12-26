@@ -28,7 +28,7 @@ public class ConciliacaoController : BaseController
         await using var stream = arquivo.OpenReadStream();
         var r = await _conciliacao.ImportarCsvAsync(stream, UsuarioAtual);
         if (r.Sucesso)
-            Sucesso($"Importados {r.Dados!.Importados} lancamentos, {r.Dados.ConciliadosAutomaticamente} conciliados automaticamente.");
+            Sucesso($"Importados {r.Dados!.Importados} lançamentos, {r.Dados.ConciliadosAutomaticamente} conciliados automaticamente.");
         else
             Erro(r.Erro!);
 

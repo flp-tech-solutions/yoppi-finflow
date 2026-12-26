@@ -13,7 +13,7 @@ public class RelatoriosController : BaseController
     // ---- Relatorios baseados em lista de contas (view compartilhada ListaContas) ----
     public async Task<IActionResult> Vencidas() => Lista("Contas Vencidas", await _rel.ContasVencidasAsync());
     public async Task<IActionResult> AVencer() => Lista("A Vencer (proximos 7 dias)", await _rel.AVencer7DiasAsync());
-    public async Task<IActionResult> PagasNoMes() => Lista("Pagas no Mes", await _rel.PagasNoMesAsync());
+    public async Task<IActionResult> PagasNoMes() => Lista("Pagas no Mês", await _rel.PagasNoMesAsync());
     public async Task<IActionResult> Pendentes() => Lista("Contas Pendentes", await _rel.PendentesAsync());
     public async Task<IActionResult> ParcialmentePagas() => Lista("Parcialmente Pagas", await _rel.ParcialmentePagasAsync());
 

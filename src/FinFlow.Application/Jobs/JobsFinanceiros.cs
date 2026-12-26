@@ -43,6 +43,6 @@ public class JobsFinanceiros
     public async Task ReprocessarTransacoesPendentesAsync()
     {
         var confirmadas = await _bank.ReprocessarPendentesAsync("job");
-        _logger.LogInformation("Job retry bancario: {N} transacoes pendentes confirmadas.", confirmadas);
+        _logger.LogInformation("Job retry bancário: {N} transações pendentes confirmadas.", confirmadas);
     }
 }

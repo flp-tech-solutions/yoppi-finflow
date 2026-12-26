@@ -36,9 +36,9 @@ public class CompraService : ICompraService
 
     public async Task<OperationResult<SolicitacaoCompra>> CriarAsync(CompraFormVM vm, string usuario)
     {
-        if (!await _db.Fornecedores.AnyAsync(f => f.Id == vm.FornecedorId)) return OperationResult<SolicitacaoCompra>.Falha("Fornecedor invalido.");
-        if (!await _db.Categorias.AnyAsync(c => c.Id == vm.CategoriaId)) return OperationResult<SolicitacaoCompra>.Falha("Categoria invalida.");
-        if (!await _db.CentrosCusto.AnyAsync(c => c.Id == vm.CentroCustoId)) return OperationResult<SolicitacaoCompra>.Falha("Centro de custo invalido.");
+        if (!await _db.Fornecedores.AnyAsync(f => f.Id == vm.FornecedorId)) return OperationResult<SolicitacaoCompra>.Falha("Fornecedor inválido.");
+        if (!await _db.Categorias.AnyAsync(c => c.Id == vm.CategoriaId)) return OperationResult<SolicitacaoCompra>.Falha("Categoria inválida.");
+        if (!await _db.CentrosCusto.AnyAsync(c => c.Id == vm.CentroCustoId)) return OperationResult<SolicitacaoCompra>.Falha("Centro de custo inválido.");
         if (vm.ValorEstimado <= 0) return OperationResult<SolicitacaoCompra>.Falha("Valor estimado deve ser maior que zero.");
 
         var s = new SolicitacaoCompra
@@ -71,7 +71,7 @@ public class CompraService : ICompraService
     public async Task<OperationResult<ContaPagar>> ReceberAsync(int id, string usuario)
     {
         var s = await _db.SolicitacoesCompra.FirstOrDefaultAsync(x => x.Id == id);
-        if (s is null) return OperationResult<ContaPagar>.Falha("Solicitacao nao encontrada.");
+        if (s is null) return OperationResult<ContaPagar>.Falha("Solicitação não encontrada.");
         if (s.Status != StatusCompra.PedidoEmitido)
             return OperationResult<ContaPagar>.Falha("Só é possível receber após o pedido ter sido emitido.");
 
@@ -105,8 +105,8 @@ public class CompraService : ICompraService
     public async Task<OperationResult> CancelarAsync(int id, string usuario)
     {
         var s = await _db.SolicitacoesCompra.FindAsync(id);
-        if (s is null) return OperationResult.Falha("Solicitacao nao encontrada.");
-        if (s.Status == StatusCompra.Recebida) return OperationResult.Falha("Compra recebida nao pode ser cancelada.");
+        if (s is null) return OperationResult.Falha("Solicitação não encontrada.");
+        if (s.Status == StatusCompra.Recebida) return OperationResult.Falha("Compra recebida não pode ser cancelada.");
         s.Status = StatusCompra.Cancelada;
         await _auditoria.RegistrarAsync(AcaoAuditoria.Cancelamento, nameof(SolicitacaoCompra), s.Id, usuario: usuario);
         await _db.SaveChangesAsync();
@@ -116,8 +116,8 @@ public class CompraService : ICompraService
     private async Task<OperationResult> TransicionarAsync(int id, StatusCompra de, StatusCompra para, AcaoAuditoria acao, string usuario)
     {
         var s = await _db.SolicitacoesCompra.FindAsync(id);
-        if (s is null) return OperationResult.Falha("Solicitacao nao encontrada.");
-        if (s.Status != de) return OperationResult.Falha($"Transicao invalida: status atual e '{s.Status}', esperado '{de}'.");
+        if (s is null) return OperationResult.Falha("Solicitação não encontrada.");
+        if (s.Status != de) return OperationResult.Falha($"Transição inválida: status atual é '{s.Status}', esperado '{de}'.");
         s.Status = para;
         await _auditoria.RegistrarAsync(acao, nameof(SolicitacaoCompra), s.Id, "Status", de.ToString(), para.ToString(), usuario);
         await _db.SaveChangesAsync();

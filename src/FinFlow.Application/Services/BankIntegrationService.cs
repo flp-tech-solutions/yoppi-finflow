@@ -29,7 +29,7 @@ public class BankIntegrationService : IBankIntegrationService
         if (string.IsNullOrWhiteSpace(motivo)) return OperationResult.Falha("Informe o motivo do estorno.");
 
         var conta = await _db.ContasPagar.FirstOrDefaultAsync(c => c.Id == contaPagarId);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
         if (conta.Status is not (StatusConta.Paga or StatusConta.ParcialmentePaga))
             return OperationResult.Falha("Apenas conta paga (ou parcial) pode ser estornada.");
 
@@ -75,9 +75,9 @@ public class BankIntegrationService : IBankIntegrationService
         if (transacao is null)
         {
             evento.Processado = true;
-            evento.Resultado = "Transacao nao encontrada.";
+            evento.Resultado = "Transação não encontrada.";
             await _db.SaveChangesAsync();
-            return OperationResult.Falha("Transacao nao encontrada para o codigo informado.");
+            return OperationResult.Falha("Transação não encontrada para o código informado.");
         }
 
         transacao.Status = status;
@@ -96,9 +96,9 @@ public class BankIntegrationService : IBankIntegrationService
         }
 
         evento.Processado = true;
-        evento.Resultado = $"Transacao {transacao.Id} atualizada para {status}.";
+        evento.Resultado = $"Transação {transacao.Id} atualizada para {status}.";
         await _auditoria.RegistrarAsync(AcaoAuditoria.Pagamento, nameof(BankTransaction), transacao.Id,
-            "Status", null, status.ToString(), usuario, "Webhook bancario");
+            "Status", null, status.ToString(), usuario, "Webhook bancário");
         await _db.SaveChangesAsync();
         return OperationResult.Ok();
     }

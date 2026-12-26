@@ -23,15 +23,15 @@
         </div>
         <div class="col-md-4">
             <label asp-for="CategoriaId" class="form-label"></label>
-            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">(opcional)</option></select>
+            <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.Categorias"><option value="">(opcional)</option></select><span asp-validation-for="CategoriaId" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="FormaRecebimento" class="form-label"></label>
-            <select asp-for="FormaRecebimento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select>
+            <select asp-for="FormaRecebimento" class="form-select" asp-items="Html.GetEnumSelectList<FormaPagamento>()"></select><span asp-validation-for="FormaRecebimento" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="DataEmissao" class="form-label"></label>
-            <input asp-for="DataEmissao" class="form-control" type="date" />
+            <input asp-for="DataEmissao" class="form-control" type="date" /><span asp-validation-for="DataEmissao" class="text-danger small"></span>
         </div>
         <div class="col-md-4">
             <label asp-for="DataVencimento" class="form-label"></label>
@@ -40,7 +40,7 @@
         </div>
         <div class="col-12">
             <label asp-for="Observacao" class="form-label"></label>
-            <textarea asp-for="Observacao" class="form-control" rows="2"></textarea>
+            <textarea asp-for="Observacao" class="form-control" rows="2"></textarea><span asp-validation-for="Observacao" class="text-danger small"></span>
         </div>
     </div>
     <div class="mt-3"><button class="btn btn-primary">Salvar</button> <a class="btn btn-link" asp-action="Index">Cancelar</a></div>

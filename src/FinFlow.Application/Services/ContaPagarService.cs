@@ -100,11 +100,11 @@ public class ContaPagarService : IContaPagarService
     public async Task<OperationResult> AtualizarAsync(ContaPagarFormVM vm, string usuario)
     {
         var conta = await _db.ContasPagar.Include(c => c.Retencoes).FirstOrDefaultAsync(c => c.Id == vm.Id);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
 
         // Regra: conta paga/cancelada/estornada nao pode ser editada livremente.
         if (conta.Status is StatusConta.Paga or StatusConta.Cancelada or StatusConta.Estornada or StatusConta.ParcialmentePaga)
-            return OperationResult.Falha($"Conta com status '{conta.Status}' nao pode ser editada.");
+            return OperationResult.Falha($"Conta com status '{conta.Status}' não pode ser editada.");
 
         var erro = await ValidarCadastrosAsync(vm.FornecedorId, vm.CategoriaId, vm.CentroCustoId);
         if (erro is not null) return OperationResult.Falha(erro);
@@ -142,9 +142,9 @@ public class ContaPagarService : IContaPagarService
     public async Task<OperationResult> CancelarAsync(int id, string usuario)
     {
         var conta = await _db.ContasPagar.FindAsync(id);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
-        if (conta.Status == StatusConta.Paga) return OperationResult.Falha("Conta paga nao pode ser cancelada.");
-        if (conta.Status == StatusConta.Cancelada) return OperationResult.Falha("Conta ja esta cancelada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
+        if (conta.Status == StatusConta.Paga) return OperationResult.Falha("Conta paga não pode ser cancelada.");
+        if (conta.Status == StatusConta.Cancelada) return OperationResult.Falha("Conta já está cancelada.");
 
         conta.Status = StatusConta.Cancelada;
         await _auditoria.RegistrarAsync(AcaoAuditoria.Cancelamento, nameof(ContaPagar), conta.Id, usuario: usuario);
@@ -250,11 +250,11 @@ public class ContaPagarService : IContaPagarService
     private async Task<string?> ValidarCadastrosAsync(int fornecedorId, int categoriaId, int centroCustoId)
     {
         if (!await _db.Fornecedores.AnyAsync(f => f.Id == fornecedorId))
-            return "Fornecedor invalido.";
+            return "Fornecedor inválido.";
         if (!await _db.Categorias.AnyAsync(c => c.Id == categoriaId))
-            return "Categoria invalida.";
+            return "Categoria inválida.";
         if (!await _db.CentrosCusto.AnyAsync(c => c.Id == centroCustoId))
-            return "Centro de custo invalido.";
+            return "Centro de custo inválido.";
         return null;
     }
 }

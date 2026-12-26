@@ -107,12 +107,12 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="contaPagarId" value="@Model.Id" />
                     <div class="col-md-4">
-                        <label class="form-label small">Tipo</label>
-                        <select name="tipo" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoAnexo>()"></select>
+                        <label class="form-label small" for="anexo-tipo">Tipo</label>
+                        <select id="anexo-tipo" name="tipo" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoAnexo>()"></select>
                     </div>
                     <div class="col-md-5">
-                        <label class="form-label small">Arquivo</label>
-                        <input type="file" name="arquivo" class="form-control form-control-sm" />
+                        <label class="form-label small" for="anexo-arquivo">Arquivo</label>
+                        <input type="file" id="anexo-arquivo" name="arquivo" class="form-control form-control-sm" />
                     </div>
                     <div class="col-md-3"><button class="btn btn-sm btn-primary w-100">Anexar</button></div>
                 </form>

@@ -34,10 +34,10 @@ public class BankWebhookApiController : ControllerBase
         if (string.IsNullOrEmpty(esperado) || token is null
             || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
                 System.Text.Encoding.UTF8.GetBytes(token), System.Text.Encoding.UTF8.GetBytes(esperado)))
-            return Unauthorized(new ApiResponse<string>(false, Error: "Token de webhook invalido."));
+            return Unauthorized(new ApiResponse<string>(false, Error: "Token de webhook inválido."));
 
         if (string.IsNullOrWhiteSpace(req.CodigoTransacao))
-            return BadRequest(new ApiResponse<string>(false, Error: "CodigoTransacao obrigatorio."));
+            return BadRequest(new ApiResponse<string>(false, Error: "CodigoTransacao obrigatório."));
 
         var r = await _bank.ProcessarWebhookAsync(req.CodigoTransacao, req.Status, req.Payload, "webhook");
         return r.Sucesso

@@ -25,9 +25,9 @@ public class RegraAprovacaoService : IRegraAprovacaoService
 
     public async Task<OperationResult<RegraAprovacao>> CriarAsync(RegraAprovacao r)
     {
-        if (string.IsNullOrWhiteSpace(r.Nome)) return OperationResult<RegraAprovacao>.Falha("Nome e obrigatorio.");
+        if (string.IsNullOrWhiteSpace(r.Nome)) return OperationResult<RegraAprovacao>.Falha("Nome é obrigatório.");
         if (r.ValorMaximo.HasValue && r.ValorMaximo < r.ValorMinimo)
-            return OperationResult<RegraAprovacao>.Falha("Valor maximo menor que o minimo.");
+            return OperationResult<RegraAprovacao>.Falha("Valor máximo menor que o mínimo.");
         _db.RegrasAprovacao.Add(r);
         await _db.SaveChangesAsync();
         return OperationResult<RegraAprovacao>.Ok(r);
@@ -36,7 +36,7 @@ public class RegraAprovacaoService : IRegraAprovacaoService
     public async Task<OperationResult> AtualizarAsync(RegraAprovacao r)
     {
         var atual = await _db.RegrasAprovacao.FindAsync(r.Id);
-        if (atual is null) return OperationResult.Falha("Regra nao encontrada.");
+        if (atual is null) return OperationResult.Falha("Regra não encontrada.");
         atual.Nome = r.Nome;
         atual.Ativa = r.Ativa;
         atual.ValorMinimo = r.ValorMinimo;
@@ -52,7 +52,7 @@ public class RegraAprovacaoService : IRegraAprovacaoService
     public async Task<OperationResult> RemoverAsync(int id)
     {
         var r = await _db.RegrasAprovacao.FindAsync(id);
-        if (r is null) return OperationResult.Falha("Regra nao encontrada.");
+        if (r is null) return OperationResult.Falha("Regra não encontrada.");
         _db.RegrasAprovacao.Remove(r);
         await _db.SaveChangesAsync();
         return OperationResult.Ok();

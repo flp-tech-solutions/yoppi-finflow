@@ -34,18 +34,18 @@ public class PagamentoService : IPagamentoService
         var conta = await _db.ContasPagar
             .Include(c => c.Fornecedor)
             .FirstOrDefaultAsync(c => c.Id == vm.ContaPagarId);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
 
         // ---- Regras de bloqueio ----
-        if (conta.Status == StatusConta.Cancelada) return OperationResult.Falha("Conta cancelada nao pode ser paga.");
-        if (conta.Status == StatusConta.Reprovada) return OperationResult.Falha("Conta reprovada nao pode ser paga.");
-        if (conta.Status == StatusConta.Paga) return OperationResult.Falha("Conta ja esta paga.");
+        if (conta.Status == StatusConta.Cancelada) return OperationResult.Falha("Conta cancelada não pode ser paga.");
+        if (conta.Status == StatusConta.Reprovada) return OperationResult.Falha("Conta reprovada não pode ser paga.");
+        if (conta.Status == StatusConta.Paga) return OperationResult.Falha("Conta já está paga.");
         if (conta.Fornecedor is { PodeReceberPagamento: false })
-            return OperationResult.Falha("Fornecedor bloqueado/inativo nao pode receber pagamento.");
+            return OperationResult.Falha("Fornecedor bloqueado/inativo não pode receber pagamento.");
         if (vm.ValorPago <= 0) return OperationResult.Falha("Valor pago deve ser maior que zero.");
 
         var conta_bancaria = await _db.ContasBancarias.FindAsync(vm.ContaBancariaId);
-        if (conta_bancaria is null) return OperationResult.Falha("Conta bancaria invalida.");
+        if (conta_bancaria is null) return OperationResult.Falha("Conta bancária inválida.");
 
         // ---- Encargos por atraso (informativo) ----
         var encargos = _juros.Calcular(conta);
@@ -119,7 +119,7 @@ public class PagamentoService : IPagamentoService
         await _db.SaveChangesAsync();
 
         return resp.Status == StatusTransacaoBancaria.Pendente
-            ? OperationResult.Falha("Pagamento registrado, porem o banco retornou PENDENTE (em processamento). Acompanhe a transacao.")
+            ? OperationResult.Falha("Pagamento registrado, porém o banco retornou PENDENTE (em processamento). Acompanhe a transação.")
             : OperationResult.Ok();
     }
 }

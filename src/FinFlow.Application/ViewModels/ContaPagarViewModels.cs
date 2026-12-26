@@ -124,8 +124,8 @@ public class BaixaVM
     [Display(Name = "Valor Pago")]
     public decimal ValorPago { get; set; }
 
-    [Required(ErrorMessage = "Selecione a conta bancaria")]
-    [Display(Name = "Conta Bancaria")]
+    [Required(ErrorMessage = "Selecione a conta bancária")]
+    [Display(Name = "Conta Bancária")]
     public int ContaBancariaId { get; set; }
 
     [Display(Name = "Forma de Pagamento")]

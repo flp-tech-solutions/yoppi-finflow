@@ -45,7 +45,7 @@ public class ContaReceberService : IContaReceberService
     public async Task<OperationResult<ContaReceber>> CriarAsync(ContaReceberFormVM vm, string usuario)
     {
         if (!await _db.Clientes.AnyAsync(c => c.Id == vm.ClienteId))
-            return OperationResult<ContaReceber>.Falha("Cliente invalido.");
+            return OperationResult<ContaReceber>.Falha("Cliente inválido.");
         if (vm.Valor <= 0) return OperationResult<ContaReceber>.Falha("Valor deve ser maior que zero.");
 
         var conta = new ContaReceber
@@ -72,9 +72,9 @@ public class ContaReceberService : IContaReceberService
     public async Task<OperationResult> ReceberAsync(RecebimentoVM vm, string usuario)
     {
         var conta = await _db.ContasReceber.FindAsync(vm.ContaReceberId);
-        if (conta is null) return OperationResult.Falha("Conta a receber nao encontrada.");
-        if (conta.Status == StatusReceber.Cancelada) return OperationResult.Falha("Conta cancelada nao pode receber.");
-        if (conta.Status == StatusReceber.Recebida) return OperationResult.Falha("Conta ja foi totalmente recebida.");
+        if (conta is null) return OperationResult.Falha("Conta a receber não encontrada.");
+        if (conta.Status == StatusReceber.Cancelada) return OperationResult.Falha("Conta cancelada não pode receber.");
+        if (conta.Status == StatusReceber.Recebida) return OperationResult.Falha("Conta já foi totalmente recebida.");
         if (vm.ValorRecebido <= 0) return OperationResult.Falha("Valor recebido deve ser maior que zero.");
 
         _db.Recebimentos.Add(new RecebimentoBaixa
@@ -102,8 +102,8 @@ public class ContaReceberService : IContaReceberService
     public async Task<OperationResult> CancelarAsync(int id, string usuario)
     {
         var conta = await _db.ContasReceber.FindAsync(id);
-        if (conta is null) return OperationResult.Falha("Conta nao encontrada.");
-        if (conta.Status == StatusReceber.Recebida) return OperationResult.Falha("Conta recebida nao pode ser cancelada.");
+        if (conta is null) return OperationResult.Falha("Conta não encontrada.");
+        if (conta.Status == StatusReceber.Recebida) return OperationResult.Falha("Conta recebida não pode ser cancelada.");
         conta.Status = StatusReceber.Cancelada;
         await _auditoria.RegistrarAsync(AcaoAuditoria.Cancelamento, nameof(ContaReceber), conta.Id, usuario: usuario);
         await _db.SaveChangesAsync();

@@ -37,16 +37,16 @@ public class ClienteService : IClienteService
     public async Task<OperationResult<Cliente>> CriarAsync(Cliente c)
     {
         if (string.IsNullOrWhiteSpace(c.RazaoSocial))
-            return OperationResult<Cliente>.Falha("Razao social e obrigatoria.");
+            return OperationResult<Cliente>.Falha("Razão social é obrigatória.");
 
         c.Documento = DocumentoValidator.SomenteDigitos(c.Documento);
         var docOk = c.TipoDocumento == TipoDocumento.Cpf
             ? DocumentoValidator.ValidarCpf(c.Documento)
             : DocumentoValidator.ValidarCnpj(c.Documento);
-        if (!docOk) return OperationResult<Cliente>.Falha("Documento (CPF/CNPJ) invalido.");
+        if (!docOk) return OperationResult<Cliente>.Falha("Documento (CPF/CNPJ) inválido.");
 
         if (await _db.Clientes.AnyAsync(x => x.Documento == c.Documento))
-            return OperationResult<Cliente>.Falha("Ja existe cliente com este documento.");
+            return OperationResult<Cliente>.Falha("Já existe cliente com este documento.");
 
         _db.Clientes.Add(c);
         await _db.SaveChangesAsync();
@@ -56,7 +56,7 @@ public class ClienteService : IClienteService
     public async Task<OperationResult> AtualizarAsync(Cliente c)
     {
         var atual = await _db.Clientes.FindAsync(c.Id);
-        if (atual is null) return OperationResult.Falha("Cliente nao encontrado.");
+        if (atual is null) return OperationResult.Falha("Cliente não encontrado.");
         atual.RazaoSocial = c.RazaoSocial;
         atual.NomeFantasia = c.NomeFantasia;
         atual.TipoDocumento = c.TipoDocumento;
